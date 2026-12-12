@@ -19,7 +19,15 @@ jobs:
       - name: Run Automated Tests
         run: |
           pip install pytest
-          pytest
+          pytest -v
 
       - name: Build Docker Image
-        run: docker build -t ecommerce-app:latest .
+        run: |
+          docker build -t ecommerce-app:v2 .
+          docker save ecommerce-app:v2 -o ecommerce-app-v2.tar
+
+      - name: Deploy Release Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecommerce-docker-release
+          path: ecommerce-app-v2.tar
